@@ -458,6 +458,132 @@ button:hover {
   font-weight: 650;
 }
 
+.calendar-section {
+  margin-top: 32px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.calendar-header h2 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.15rem;
+}
+
+.calendar-navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calendar-nav-button {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+
+.calendar-month {
+  min-width: 130px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.calendar-weekday {
+  padding: 6px 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.calendar-day {
+  display: flex;
+  min-width: 0;
+  min-height: 74px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  overflow: hidden;
+  padding: 7px;
+  border: 1px solid var(--item-border);
+  color: var(--text);
+  background: var(--surface);
+  text-align: left;
+}
+
+.calendar-day:hover {
+  background: rgb(var(--accent-rgb) / 12%);
+}
+
+.calendar-day.is-today {
+  border-color: var(--primary);
+}
+
+.calendar-day.is-selected {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.calendar-day-number {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.calendar-event-label {
+  width: 100%;
+  overflow: hidden;
+  color: var(--primary);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 190px) auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.event-form input[type="text"],
+.event-form input[type="date"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 9px;
+  color: inherit;
+  background: var(--surface);
+  font: inherit;
+}
+
+.event-storage-message {
+  margin: 10px 0 0;
+  color: var(--overdue);
+  font-size: 0.85rem;
+}
+
 .study-group-section {
   margin-top: 32px;
   padding: 22px;
@@ -571,6 +697,14 @@ button:hover {
 
   .study-group-form {
     grid-template-columns: 1fr;
+  }
+
+  .event-form {
+    grid-template-columns: 1fr;
+  }
+
+  .event-form button {
+    width: 100%;
   }
 
   .study-group-form button {

@@ -74,6 +74,51 @@
       <p id="storage-message" class="storage-message" role="status"></p>
       <ul id="task-list" class="task-list" aria-label="study tasks"></ul>
 
+      <section class="calendar-section" aria-labelledby="calendar-heading">
+        <div class="calendar-header">
+          <h2 id="calendar-heading">calendar</h2>
+          <div class="calendar-navigation">
+            <button
+              id="calendar-previous"
+              class="calendar-nav-button"
+              type="button"
+              aria-label="previous month"
+            >
+              &larr;
+            </button>
+            <p id="calendar-month" class="calendar-month" aria-live="polite"></p>
+            <button
+              id="calendar-next"
+              class="calendar-nav-button"
+              type="button"
+              aria-label="next month"
+            >
+              &rarr;
+            </button>
+          </div>
+        </div>
+        <div id="calendar-grid" class="calendar-grid" aria-label="calendar days"></div>
+        <form id="event-form" class="event-form">
+          <div class="field">
+            <label for="event-name">event</label>
+            <input
+              id="event-name"
+              name="event-name"
+              type="text"
+              autocomplete="off"
+              placeholder="e.g. study group"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="event-date">date</label>
+            <input id="event-date" name="event-date" type="date" required />
+          </div>
+          <button type="submit">add event</button>
+        </form>
+        <p id="event-storage-message" class="event-storage-message" role="status"></p>
+      </section>
+
       <section class="study-group-section" aria-labelledby="study-group-heading">
         <h2 id="study-group-heading">join a study group</h2>
         <p class="study-group-description">enter your study group code to continue.</p>

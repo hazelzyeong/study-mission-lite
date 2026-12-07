@@ -1,4 +1,5 @@
 const STORAGE_KEY = "study-mission-lite-tasks";
+const EVENT_STORAGE_KEY = "study-mission-lite-events";
 const THEME_STORAGE_KEY = "study-mission-lite-theme";
 const BACKGROUND_STORAGE_KEY = "study-mission-lite-background";
 const ACCENT_STORAGE_KEY = "study-mission-lite-accent";
@@ -23,11 +24,21 @@ const studyGroupMessage = document.querySelector("#study-group-message");
 const taskReminder = document.querySelector("#task-reminder");
 const taskReminderName = document.querySelector("#task-reminder-name");
 const taskReminderDue = document.querySelector("#task-reminder-due");
+const calendarMonth = document.querySelector("#calendar-month");
+const calendarGrid = document.querySelector("#calendar-grid");
+const calendarPrevious = document.querySelector("#calendar-previous");
+const calendarNext = document.querySelector("#calendar-next");
+const eventForm = document.querySelector("#event-form");
+const eventNameInput = document.querySelector("#event-name");
+const eventDateInput = document.querySelector("#event-date");
+const eventStorageMessage = document.querySelector("#event-storage-message");
 
 let tasks = loadTasks();
+let events = loadEvents();
 let currentTheme = loadTheme();
 let currentBackground = loadBackground();
 let currentAccent = loadAccent();
+let calendarDate = new Date();
 
 applyTheme(currentTheme);
 applyBackground(currentBackground);
@@ -63,6 +74,39 @@ function saveTasks() {
   } catch (error) {
     console.error("Could not save study tasks on this device.", error);
     storageMessage.textContent = "your changes could not be saved on this device.";
+  }
+}
+
+function loadEvents() {
+  try {
+    const savedEvents = localStorage.getItem(EVENT_STORAGE_KEY);
+    if (!savedEvents) return [];
+
+    const parsedEvents = JSON.parse(savedEvents);
+    if (!Array.isArray(parsedEvents)) throw new Error("Saved events are not a list.");
+
+    return parsedEvents.filter(
+      (event) =>
+        event &&
+        typeof event.id === "string" &&
+        typeof event.name === "string" &&
+        typeof event.date === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(event.date),
+    );
+  } catch (error) {
+    console.error("Could not load saved calendar events.", error);
+    eventStorageMessage.textContent = "saved events could not be loaded from this device.";
+    return [];
+  }
+}
+
+function saveEvents() {
+  try {
+    localStorage.setItem(EVENT_STORAGE_KEY, JSON.stringify(events));
+    eventStorageMessage.textContent = "";
+  } catch (error) {
+    console.error("Could not save calendar events on this device.", error);
+    eventStorageMessage.textContent = "your events could not be saved on this device.";
   }
 }
 
@@ -217,6 +261,77 @@ function renderTasks() {
   renderTaskReminder();
 }
 
+function renderCalendar() {
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+  const monthStart = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const eventsByDate = new Map();
+
+  calendarMonth.textContent = monthStart.toLocaleDateString(undefined, {
+    month: "long",
+    year: "numeric",
+  });
+  calendarGrid.replaceChildren();
+
+  for (const event of events) {
+    if (!eventsByDate.has(event.date)) eventsByDate.set(event.date, []);
+    eventsByDate.get(event.date).push(event);
+  }
+
+  for (const weekday of ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]) {
+    const heading = document.createElement("span");
+    heading.className = "calendar-weekday";
+    heading.setAttribute("aria-hidden", "true");
+    heading.textContent = weekday;
+    calendarGrid.append(heading);
+  }
+
+  for (let blankDay = 0; blankDay < monthStart.getDay(); blankDay += 1) {
+    const spacer = document.createElement("span");
+    spacer.className = "calendar-day-spacer";
+    spacer.setAttribute("aria-hidden", "true");
+    calendarGrid.append(spacer);
+  }
+
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const date = new Date(year, month, day);
+    const dateString = getLocalDateString(date);
+    const dayEvents = eventsByDate.get(dateString) || [];
+    const accessibleEvents = dayEvents.map((event) => event.name).join(", ");
+    const dayButton = document.createElement("button");
+    dayButton.className = "calendar-day";
+    dayButton.type = "button";
+    dayButton.setAttribute(
+      "aria-label",
+      `${date.toLocaleDateString(undefined, { dateStyle: "full" })}${accessibleEvents ? `, events: ${accessibleEvents}` : ""}`,
+    );
+
+    if (dateString === getLocalDateString()) dayButton.classList.add("is-today");
+    if (dateString === eventDateInput.value) dayButton.classList.add("is-selected");
+
+    const dayNumber = document.createElement("span");
+    dayNumber.className = "calendar-day-number";
+    dayNumber.textContent = String(day);
+    dayButton.append(dayNumber);
+
+    for (const event of dayEvents) {
+      const eventLabel = document.createElement("span");
+      eventLabel.className = "calendar-event-label";
+      eventLabel.setAttribute("aria-hidden", "true");
+      eventLabel.textContent = event.name;
+      dayButton.append(eventLabel);
+    }
+
+    dayButton.addEventListener("click", () => {
+      eventDateInput.value = dateString;
+      renderCalendar();
+      eventNameInput.focus();
+    });
+    calendarGrid.append(dayButton);
+  }
+}
+
 taskForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -234,6 +349,32 @@ taskForm.addEventListener("submit", (event) => {
   renderTasks();
   taskForm.reset();
   taskNameInput.focus();
+});
+
+calendarPrevious.addEventListener("click", () => {
+  calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1);
+  renderCalendar();
+});
+
+calendarNext.addEventListener("click", () => {
+  calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1);
+  renderCalendar();
+});
+
+eventForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const name = eventNameInput.value.trim();
+  const date = eventDateInput.value;
+  if (!name || !date) return;
+
+  events.push({ id: crypto.randomUUID(), name, date });
+  saveEvents();
+  calendarDate = new Date(`${date}T00:00:00`);
+  eventNameInput.value = "";
+  eventDateInput.value = date;
+  renderCalendar();
+  eventNameInput.focus();
 });
 
 themeToggle.addEventListener("click", () => {
@@ -285,4 +426,6 @@ studyGroupForm.addEventListener("submit", (event) => {
   studyGroupCodeInput.value = "";
 });
 
+eventDateInput.value = getLocalDateString();
+renderCalendar();
 renderTasks();
