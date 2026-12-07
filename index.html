@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-background="plain" data-accent="purple">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>study mission lite</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="planner">
+      <header class="planner-header">
+        <div>
+          <p class="eyebrow">study mission lite</p>
+          <h1>your study plan</h1>
+        </div>
+        <div class="appearance-controls">
+          <div class="background-control">
+            <label for="background-design">background</label>
+            <select id="background-design" name="background-design">
+              <option value="plain">plain</option>
+              <option value="gradient">soft gradient</option>
+              <option value="dots">polka dots</option>
+              <option value="grid">graph paper</option>
+            </select>
+          </div>
+          <div class="accent-control">
+            <label for="accent-color">pastel color</label>
+            <select id="accent-color" name="accent-color">
+              <option value="red">red</option>
+              <option value="orange">orange</option>
+              <option value="yellow">yellow</option>
+              <option value="green">green</option>
+              <option value="blue">blue</option>
+              <option value="purple">purple</option>
+              <option value="pink">pink</option>
+            </select>
+            <p id="accent-message" class="accent-message" role="status"></p>
+          </div>
+          <div class="theme-control">
+            <button
+              id="theme-toggle"
+              class="theme-toggle"
+              type="button"
+              aria-pressed="false"
+            >
+              switch to dark mode
+            </button>
+            <p id="theme-message" class="theme-message" role="status"></p>
+          </div>
+        </div>
+      </header>
+
+      <p id="background-message" class="background-message" role="status"></p>
+      <form id="task-form" class="task-form">
+        <div class="field">
+          <label for="task-name">task name</label>
+          <input
+            id="task-name"
+            name="task-name"
+            type="text"
+            autocomplete="off"
+            placeholder="e.g. review biology notes"
+          />
+        </div>
+        <div class="field">
+          <label for="task-due-date">due date</label>
+          <input id="task-due-date" name="due-date" type="date" />
+        </div>
+        <button type="submit">add</button>
+      </form>
+
+      <p id="task-count" class="task-count" aria-live="polite">0 of 0 done</p>
+      <p id="storage-message" class="storage-message" role="status"></p>
+      <ul id="task-list" class="task-list" aria-label="study tasks"></ul>
+
+      <section class="study-group-section" aria-labelledby="study-group-heading">
+        <h2 id="study-group-heading">join a study group</h2>
+        <p class="study-group-description">enter your study group code to continue.</p>
+        <p class="study-group-note">
+          this demo confirms joining on this device only. it does not validate codes or sync group
+          membership.
+        </p>
+        <form id="study-group-form" class="study-group-form">
+          <div class="field">
+            <label for="study-group-code">study group code</label>
+            <input
+              id="study-group-code"
+              name="study-group-code"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <button type="submit">join group</button>
+        </form>
+        <p id="study-group-message" class="study-group-message" role="status"></p>
+      </section>
+    </main>
+
+    <aside
+      id="task-reminder"
+      class="task-reminder"
+      aria-label="task reminder"
+      aria-live="polite"
+      hidden
+    >
+      <p class="task-reminder-label">up next</p>
+      <p id="task-reminder-name" class="task-reminder-name"></p>
+      <p id="task-reminder-due" class="task-reminder-due"></p>
+    </aside>
+  </body>
+</html>
