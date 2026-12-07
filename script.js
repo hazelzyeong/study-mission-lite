@@ -32,6 +32,7 @@ const eventForm = document.querySelector("#event-form");
 const eventNameInput = document.querySelector("#event-name");
 const eventDateInput = document.querySelector("#event-date");
 const eventStorageMessage = document.querySelector("#event-storage-message");
+const eventList = document.querySelector("#event-list");
 
 let tasks = loadTasks();
 let events = loadEvents();
@@ -329,6 +330,39 @@ function renderCalendar() {
       eventNameInput.focus();
     });
     calendarGrid.append(dayButton);
+  }
+
+  eventList.replaceChildren();
+  const sortedEvents = [...events].sort((first, second) => first.date.localeCompare(second.date));
+  if (!sortedEvents.length) {
+    const emptyMessage = document.createElement("li");
+    emptyMessage.className = "event-list-empty";
+    emptyMessage.textContent = "no saved events.";
+    eventList.append(emptyMessage);
+    return;
+  }
+
+  for (const savedEvent of sortedEvents) {
+    const item = document.createElement("li");
+    item.className = "event-list-item";
+
+    const description = document.createElement("span");
+    description.className = "event-list-description";
+    description.textContent = `${savedEvent.name} - ${formatDueDate(savedEvent.date)}`;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "event-delete-button";
+    deleteButton.type = "button";
+    deleteButton.textContent = "delete";
+    deleteButton.setAttribute("aria-label", `delete ${savedEvent.name}`);
+    deleteButton.addEventListener("click", () => {
+      events = events.filter((itemEvent) => itemEvent.id !== savedEvent.id);
+      saveEvents();
+      renderCalendar();
+    });
+
+    item.append(description, deleteButton);
+    eventList.append(item);
   }
 }
 

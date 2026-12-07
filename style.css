@@ -584,6 +584,60 @@ button:hover {
   font-size: 0.85rem;
 }
 
+.event-management {
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.event-management summary {
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.event-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--item-border);
+}
+
+.event-list-description {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+}
+
+.event-delete-button {
+  min-height: 34px;
+  padding: 0 12px;
+  color: var(--overdue);
+  background: transparent;
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.event-delete-button:hover {
+  background: rgb(var(--accent-rgb) / 12%);
+}
+
+.event-list-empty {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .study-group-section {
   margin-top: 32px;
   padding: 22px;
